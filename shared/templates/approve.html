@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <title>Account Approval Notification</title>
+  </head>
+
+  <body>
+    <div
+      class="email-wrapper"
+      style="
+        width: 100%;
+        padding: 24px 12px;
+        box-sizing: border-box;
+        background-color: #f6f7fb;
+        font-family:
+          -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Roboto,
+          &quot;Helvetica Neue&quot;, Arial, sans-serif;
+        color: #222;
+        -webkit-font-smoothing: antialiased;
+      "
+    >
+      <div
+        class="email-container"
+        style="
+          max-width: 680px;
+          margin: 0 auto;
+          background: #ffffff;
+          border-radius: 8px;
+          overflow: hidden;
+          box-shadow: 0 6px 18px rgba(20, 30, 50, 0.08);
+        "
+      >
+        <div class="email-inner" style="padding: 28px 36px">
+          <h1 style="font-size: 22px; margin: 0 0 12px 0; color: #0f1724">
+            Account Approval Notification
+          </h1>
+          <p
+            style="
+              margin: 12px 0;
+              line-height: 1.5;
+              font-size: 15px;
+              color: #334155;
+            "
+          >
+            Hi there,
+          </p>
+          <a
+            href="{{ link_url }}"
+            style="
+              display: inline-block;
+              padding: 10px 20px;
+              margin: 12px 0;
+              background-color: #3b82f6;
+              color: #ffffff;
+              text-decoration: none;
+              border-radius: 4px;
+              font-size: 15px;
+            "
+          >
+            Approved Account
+          </a>
+          <p
+            style="
+              margin: 12px 0;
+              line-height: 1.5;
+              font-size: 15px;
+              color: #334155;
+            "
+          >
+            We are pleased to inform you that your account has been approved!
+            You can now log in and start using our services.
+          </p>
+        </div>
+      </div>
+    </div>
+  </body>
+</html>

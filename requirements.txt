@@ -1,0 +1,31 @@
+fastapi
+uvicorn
+
+# To install the dependencies, run:
+# pip install -r requirements.txt
+
+sqlalchemy
+psycopg2-binary
+python-dotenv
+bcrypt
+PyJWT
+openai
+alembic
+gunicorn
+websocket-client
+# Pin websockets to 10.4 because newer versions changed package layout and cause
+# uvicorn to import 'websockets.legacy' to fail. See commit message for context.
+websockets==10.0.0
+pytest
+cloudinary 
+python-multipart
+requests
+
+google-auth
+google-auth-oauthlib 
+google-api-python-client 
+httpx
+itsdangerous
+redis
+pydantic_settings
+jinja2

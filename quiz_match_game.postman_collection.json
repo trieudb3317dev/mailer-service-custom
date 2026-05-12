@@ -1,0 +1,1094 @@
+{
+  "info": {
+    "_postman_id": "34bb697d-caa6-4d25-b39f-989a801f66b9",
+    "name": "quiz_match_game",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_exporter_id": "47813707"
+  },
+  "item": [
+    {
+      "name": "auth",
+      "item": [
+        {
+          "name": "register",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"username\": \"dangbinhtrieu\",\r\n    \"email\": \"dangbinhtrieu123@gmail.com\",\r\n    \"password\": \"123456\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{QUIZ_MATCH_GAME_PY}}{{PREFIX}}/auth/register",
+              "host": [
+                "{{QUIZ_MATCH_GAME_PY}}{{PREFIX}}"
+              ],
+              "path": [
+                "auth",
+                "register"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "login",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"username\": \"truonghai\",\r\n    // \"username\": \"dangbinhtrieu\",\r\n    \"password\": \"123456\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{QUIZ_MATCH_GAME_PY}}{{PREFIX}}/auth/login",
+              "host": [
+                "{{QUIZ_MATCH_GAME_PY}}{{PREFIX}}"
+              ],
+              "path": [
+                "auth",
+                "login"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "logout",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": {
+              "raw": "{{QUIZ_MATCH_GAME_PY}}{{PREFIX}}/auth/logout",
+              "host": [
+                "{{QUIZ_MATCH_GAME_PY}}{{PREFIX}}"
+              ],
+              "path": [
+                "auth",
+                "logout"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "refresh",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"refresh_token\": \"eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VyX2lkIjoxLCJ1c2VybmFtZSI6ImRhbmdiaW5odHJpZXUiLCJpc19lZGl0b3IiOnRydWUsImlhdCI6MTc3NDY4MzYwNywiZXhwIjoxNzc1Mjg4NDA3fQ.cnhTT_52si4uTiJL3MnWQi78q4Ar2CsnKFmQ7mJBLSo\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{QUIZ_MATCH_GAME_PY}}{{PREFIX}}/auth/refresh",
+              "host": [
+                "{{QUIZ_MATCH_GAME_PY}}{{PREFIX}}"
+              ],
+              "path": [
+                "auth",
+                "refresh"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "reset pass",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": {
+              "raw": "{{QUIZ_MATCH_GAME_PY}}{{PREFIX}}/auth/reset",
+              "host": [
+                "{{QUIZ_MATCH_GAME_PY}}{{PREFIX}}"
+              ],
+              "path": [
+                "auth",
+                "reset"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "change pass",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": {
+              "raw": "{{QUIZ_MATCH_GAME_PY}}{{PREFIX}}/auth/change-pass",
+              "host": [
+                "{{QUIZ_MATCH_GAME_PY}}{{PREFIX}}"
+              ],
+              "path": [
+                "auth",
+                "change-pass"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "me",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{QUIZ_MATCH_GAME_PY}}{{PREFIX}}/auth/me",
+              "host": [
+                "{{QUIZ_MATCH_GAME_PY}}{{PREFIX}}"
+              ],
+              "path": [
+                "auth",
+                "me"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "edit",
+          "request": {
+            "method": "PUT",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"gender\": \"male\",\r\n    \"full_name\": \"Dang Binh Trieu\",\r\n    \"day_of_birth\": \"2003-03-17\",\r\n    \"address\": \"Thon Thuan Hoa - Xa Dinh Cuong - Tinh Quang Ngai\",\r\n    \"phone_number\": \"0336148613\",\r\n    \"avatar_url\": \"profile.png\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{QUIZ_MATCH_GAME_PY}}{{PREFIX}}/auth/profile",
+              "host": [
+                "{{QUIZ_MATCH_GAME_PY}}{{PREFIX}}"
+              ],
+              "path": [
+                "auth",
+                "profile"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "game-types",
+      "item": [
+        {
+          "name": "all",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{QUIZ_MATCH_GAME_PY}}{{PREFIX}}/game-types",
+              "host": [
+                "{{QUIZ_MATCH_GAME_PY}}{{PREFIX}}"
+              ],
+              "path": [
+                "game-types"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "by key",
+          "protocolProfileBehavior": {
+            "disableBodyPruning": true
+          },
+          "request": {
+            "method": "GET",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{}"
+            },
+            "url": {
+              "raw": "{{QUIZ_MATCH_GAME_PY}}{{PREFIX}}}/game-types/photo_quiz",
+              "host": [
+                "{{QUIZ_MATCH_GAME_PY}}{{PREFIX}}}"
+              ],
+              "path": [
+                "game-types",
+                "photo_quiz"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "create",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"key\": \"photo_quiz\",\r\n    \"name\": \"Photo Quiz\",\r\n    \"description\": \"str\"\r\n}\r\n\r\n// {\r\n//     \"key\": \"memory_match\",\r\n//     \"name\": \"Memoru Match\",\r\n//     \"description\": \"str\"\r\n// }",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{QUIZ_MATCH_GAME_PY}}{{PREFIX}}/game-types",
+              "host": [
+                "{{QUIZ_MATCH_GAME_PY}}{{PREFIX}}"
+              ],
+              "path": [
+                "game-types"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": ":id",
+          "request": {
+            "method": "PUT",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"name\": \"Photo Quiz\",\r\n    \"description\": \"str\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{QUIZ_MATCH_GAME_PY}}{{PREFIX}}/game-types",
+              "host": [
+                "{{QUIZ_MATCH_GAME_PY}}{{PREFIX}}"
+              ],
+              "path": [
+                "game-types"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "quiz",
+      "item": [
+        {
+          "name": "create",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"game_id\": 1,\r\n    \"title\": \"Quiz 1\",\r\n    \"difficulty\": \"str\",\r\n    \"metadata\": {}\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{QUIZ_MATCH_GAME_PY}}{{PREFIX}}/quizzes",
+              "host": [
+                "{{QUIZ_MATCH_GAME_PY}}{{PREFIX}}"
+              ],
+              "path": [
+                "quizzes"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "all",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{QUIZ_MATCH_GAME_PY}}{{PREFIX}}/quizzes?page=1&page_size=10&sort_by=created_at&difficulty=easy",
+              "host": [
+                "{{QUIZ_MATCH_GAME_PY}}{{PREFIX}}"
+              ],
+              "path": [
+                "quizzes"
+              ],
+              "query": [
+                {
+                  "key": "page",
+                  "value": "1",
+                  "type": "text"
+                },
+                {
+                  "key": "page_size",
+                  "value": "10",
+                  "type": "text"
+                },
+                {
+                  "key": "sort_by",
+                  "value": "created_at",
+                  "type": "text"
+                },
+                {
+                  "key": "sort_order",
+                  "value": "asc",
+                  "type": "text",
+                  "disabled": true
+                },
+                {
+                  "key": "sort_order",
+                  "value": "desc",
+                  "type": "text",
+                  "disabled": true
+                },
+                {
+                  "key": "query",
+                  "value": "Quiz 5",
+                  "type": "text",
+                  "disabled": true
+                },
+                {
+                  "key": "difficulty",
+                  "value": "easy",
+                  "type": "text"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": ":id",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{QUIZ_MATCH_GAME_PY}}{{PREFIX}}/quizzes",
+              "host": [
+                "{{QUIZ_MATCH_GAME_PY}}{{PREFIX}}"
+              ],
+              "path": [
+                "quizzes"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": ":id",
+          "request": {
+            "method": "PUT",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"title\": \"Quiz 10\",\r\n    // \"difficulty\": \"easy\"\r\n    \"difficulty\": \"medium\"\r\n    // \"difficulty\": \"hard\"\r\n    // \"metadata\": {}\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{QUIZ_MATCH_GAME_PY}}{{PREFIX}}/quizzes/10",
+              "host": [
+                "{{QUIZ_MATCH_GAME_PY}}{{PREFIX}}"
+              ],
+              "path": [
+                "quizzes",
+                "10"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": ":id",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{QUIZ_MATCH_GAME_PY}}{{PREFIX}}/quizzes",
+              "host": [
+                "{{QUIZ_MATCH_GAME_PY}}{{PREFIX}}"
+              ],
+              "path": [
+                "quizzes"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "question",
+      "item": [
+        {
+          "name": "create",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"quiz_id\": 1,\r\n    \"question_text\": \"\",\r\n    \"image_url\": \"\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{QUIZ_MATCH_GAME_PY}}{{PREFIX}}/questions",
+              "host": [
+                "{{QUIZ_MATCH_GAME_PY}}{{PREFIX}}"
+              ],
+              "path": [
+                "questions"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "all",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{QUIZ_MATCH_GAME_PY}}{{PREFIX}}/questions/quizzes/8",
+              "host": [
+                "{{QUIZ_MATCH_GAME_PY}}{{PREFIX}}"
+              ],
+              "path": [
+                "questions",
+                "quizzes",
+                "8"
+              ],
+              "query": [
+                {
+                  "key": "page",
+                  "value": "1",
+                  "disabled": true
+                },
+                {
+                  "key": "page_size",
+                  "value": "10",
+                  "disabled": true
+                },
+                {
+                  "key": "sort_by",
+                  "value": "",
+                  "disabled": true
+                },
+                {
+                  "key": "sort_order",
+                  "value": "",
+                  "disabled": true
+                },
+                {
+                  "key": "query",
+                  "value": "",
+                  "disabled": true
+                },
+                {
+                  "key": "total_pages",
+                  "value": "",
+                  "disabled": true
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": ":id",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{QUIZ_MATCH_GAME_PY}}{{PREFIX}}/questions",
+              "host": [
+                "{{QUIZ_MATCH_GAME_PY}}{{PREFIX}}"
+              ],
+              "path": [
+                "questions"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": ":id/answers",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{QUIZ_MATCH_GAME_PY}}{{PREFIX}}/questions/6/answers",
+              "host": [
+                "{{QUIZ_MATCH_GAME_PY}}{{PREFIX}}"
+              ],
+              "path": [
+                "questions",
+                "6",
+                "answers"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": ":id",
+          "request": {
+            "method": "PUT",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"question_text\": \"\",\r\n    \"image_url\": \"\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{QUIZ_MATCH_GAME_PY}}{{PREFIX}}/questions",
+              "host": [
+                "{{QUIZ_MATCH_GAME_PY}}{{PREFIX}}"
+              ],
+              "path": [
+                "questions"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": ":id",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{QUIZ_MATCH_GAME_PY}}{{PREFIX}}/questions",
+              "host": [
+                "{{QUIZ_MATCH_GAME_PY}}{{PREFIX}}"
+              ],
+              "path": [
+                "questions"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "answer",
+      "item": [
+        {
+          "name": "create",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"order_index\": \"_6_w\",\r\n    \"answer_text\": \"Cái này là gì?\",\r\n    \"image_url\": \"picture.png\",\r\n    \"is_correct\": 0\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{QUIZ_MATCH_GAME_PY}}{{PREFIX}}/answers",
+              "host": [
+                "{{QUIZ_MATCH_GAME_PY}}{{PREFIX}}"
+              ],
+              "path": [
+                "answers"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": ":id",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{QUIZ_MATCH_GAME_PY}}{{PREFIX}}/answers/1",
+              "host": [
+                "{{QUIZ_MATCH_GAME_PY}}{{PREFIX}}"
+              ],
+              "path": [
+                "answers",
+                "1"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": ":id by question",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{QUIZ_MATCH_GAME_PY}}{{PREFIX}}/answers/by-question/1",
+              "host": [
+                "{{QUIZ_MATCH_GAME_PY}}{{PREFIX}}"
+              ],
+              "path": [
+                "answers",
+                "by-question",
+                "1"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": ":id",
+          "request": {
+            "method": "PUT",
+            "header": []
+          },
+          "response": []
+        },
+        {
+          "name": ":id",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{QUIZ_MATCH_GAME_PY}}{{PREFIX}}/answers",
+              "host": [
+                "{{QUIZ_MATCH_GAME_PY}}{{PREFIX}}"
+              ],
+              "path": [
+                "answers"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "card sets",
+      "item": [
+        {
+          "name": "create Copy",
+          "request": {
+            "method": "GET",
+            "header": []
+          },
+          "response": []
+        },
+        {
+          "name": "all Copy",
+          "request": {
+            "method": "GET",
+            "header": []
+          },
+          "response": []
+        },
+        {
+          "name": ":id Copy",
+          "request": {
+            "method": "GET",
+            "header": []
+          },
+          "response": []
+        },
+        {
+          "name": ":id Copy",
+          "request": {
+            "method": "GET",
+            "header": []
+          },
+          "response": []
+        },
+        {
+          "name": ":id Copy",
+          "request": {
+            "method": "GET",
+            "header": []
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "card items",
+      "item": []
+    },
+    {
+      "name": "session",
+      "item": [
+        {
+          "name": "solo",
+          "item": [
+            {
+              "name": "started",
+              "request": {
+                "method": "POST",
+                "header": [],
+                "url": {
+                  "raw": "{{QUIZ_MATCH_GAME_PY}}{{PREFIX}}/sessions/solo/started",
+                  "host": [
+                    "{{QUIZ_MATCH_GAME_PY}}{{PREFIX}}"
+                  ],
+                  "path": [
+                    "sessions",
+                    "solo",
+                    "started"
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "ended",
+              "request": {
+                "method": "POST",
+                "header": [],
+                "url": {
+                  "raw": "{{QUIZ_MATCH_GAME_PY}}{{PREFIX}}/sessions/solo/1/end",
+                  "host": [
+                    "{{QUIZ_MATCH_GAME_PY}}{{PREFIX}}"
+                  ],
+                  "path": [
+                    "sessions",
+                    "solo",
+                    "1",
+                    "end"
+                  ]
+                }
+              },
+              "response": []
+            }
+          ]
+        },
+        {
+          "name": "group",
+          "item": []
+        }
+      ]
+    },
+    {
+      "name": "room",
+      "item": [
+        {
+          "name": "create",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"title\": \"Group S\",\r\n    \"description\": \"str\",\r\n    \"max_players\": \"30\",\r\n    \"is_private\": true\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{QUIZ_MATCH_GAME_PY}}{{PREFIX}}/rooms/game-type/2",
+              "host": [
+                "{{QUIZ_MATCH_GAME_PY}}{{PREFIX}}"
+              ],
+              "path": [
+                "rooms",
+                "game-type",
+                "2"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "all",
+          "protocolProfileBehavior": {
+            "disableBodyPruning": true
+          },
+          "request": {
+            "method": "GET",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"username\": \"dangbinhtrieu\",\r\n    \"password\": \"123456\"\r\n}"
+            },
+            "url": {
+              "raw": "{{QUIZ_MATCH_GAME_PY}}{{PREFIX}}/rooms",
+              "host": [
+                "{{QUIZ_MATCH_GAME_PY}}{{PREFIX}}"
+              ],
+              "path": [
+                "rooms"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": ":id",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{QUIZ_MATCH_GAME_PY}}{{PREFIX}}/rooms/1",
+              "host": [
+                "{{QUIZ_MATCH_GAME_PY}}{{PREFIX}}"
+              ],
+              "path": [
+                "rooms",
+                "1"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "join",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": {
+              "raw": "{{QUIZ_MATCH_GAME_PY}}{{PREFIX}}/rooms/1/join",
+              "host": [
+                "{{QUIZ_MATCH_GAME_PY}}{{PREFIX}}"
+              ],
+              "path": [
+                "rooms",
+                "1",
+                "join"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "leave",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": {
+              "raw": "{{QUIZ_MATCH_GAME_PY}}{{PREFIX}}/rooms/1/leave",
+              "host": [
+                "{{QUIZ_MATCH_GAME_PY}}{{PREFIX}}"
+              ],
+              "path": [
+                "rooms",
+                "1",
+                "leave"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "members",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{QUIZ_MATCH_GAME_PY}}{{PREFIX}}/rooms/1/members",
+              "host": [
+                "{{QUIZ_MATCH_GAME_PY}}{{PREFIX}}"
+              ],
+              "path": [
+                "rooms",
+                "1",
+                "members"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "member",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{QUIZ_MATCH_GAME_PY}}{{PREFIX}}/rooms/1/member/1",
+              "host": [
+                "{{QUIZ_MATCH_GAME_PY}}{{PREFIX}}"
+              ],
+              "path": [
+                "rooms",
+                "1",
+                "member",
+                "1"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "member",
+          "request": {
+            "method": "PUT",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"nickname\": \"\",\r\n    \"avatar_url\": \"\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{QUIZ_MATCH_GAME_PY}}{{PREFIX}}/rooms/1/member",
+              "host": [
+                "{{QUIZ_MATCH_GAME_PY}}{{PREFIX}}"
+              ],
+              "path": [
+                "rooms",
+                "1",
+                "member"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "count",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{QUIZ_MATCH_GAME_PY}}{{PREFIX}}/rooms/1/membership",
+              "host": [
+                "{{QUIZ_MATCH_GAME_PY}}{{PREFIX}}"
+              ],
+              "path": [
+                "rooms",
+                "1",
+                "membership"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "invite",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": {
+              "raw": "{{QUIZ_MATCH_GAME_PY}}{{PREFIX}}/rooms/1/invite/1",
+              "host": [
+                "{{QUIZ_MATCH_GAME_PY}}{{PREFIX}}"
+              ],
+              "path": [
+                "rooms",
+                "1",
+                "invite",
+                "1"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "accept",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": {
+              "raw": "{{QUIZ_MATCH_GAME_PY}}{{PREFIX}}/invitation/1/accept",
+              "host": [
+                "{{QUIZ_MATCH_GAME_PY}}{{PREFIX}}"
+              ],
+              "path": [
+                "invitation",
+                "1",
+                "accept"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "decline",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": {
+              "raw": "{{QUIZ_MATCH_GAME_PY}}{{PREFIX}}/invitation/1/decline",
+              "host": [
+                "{{QUIZ_MATCH_GAME_PY}}{{PREFIX}}"
+              ],
+              "path": [
+                "invitation",
+                "1",
+                "decline"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "invitations",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{QUIZ_MATCH_GAME_PY}}{{PREFIX}}/rooms/invitations/all",
+              "host": [
+                "{{QUIZ_MATCH_GAME_PY}}{{PREFIX}}"
+              ],
+              "path": [
+                "rooms",
+                "invitations",
+                "all"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "check-has-been-invited",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{QUIZ_MATCH_GAME_PY}}{{PREFIX}}/rooms/1/check-invitation",
+              "host": [
+                "{{QUIZ_MATCH_GAME_PY}}{{PREFIX}}"
+              ],
+              "path": [
+                "rooms",
+                "1",
+                "check-invitation"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    }
+  ]
+}

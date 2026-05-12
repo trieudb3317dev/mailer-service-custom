@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Registration Confirmation</title>
+    <style>
+      /* Email-safe styles */
+      body {
+        margin: 0;
+        padding: 0;
+        background-color: #f6f7fb;
+        font-family:
+          -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto,
+          "Helvetica Neue", Arial, sans-serif;
+        color: #222;
+        -webkit-font-smoothing: antialiased;
+      }
+      .email-wrapper {
+        width: 100%;
+        padding: 24px 12px;
+        box-sizing: border-box;
+      }
+      .email-container {
+        max-width: 680px;
+        margin: 0 auto;
+        background: #ffffff;
+        border-radius: 8px;
+        overflow: hidden;
+        box-shadow: 0 6px 18px rgba(20, 30, 50, 0.08);
+      }
+      .email-inner {
+        padding: 28px 36px;
+      }
+      h1 {
+        font-size: 22px;
+        margin: 0 0 12px 0;
+        color: #0f1724;
+      }
+      p {
+        margin: 12px 0;
+        line-height: 1.5;
+        font-size: 15px;
+        color: #334155;
+      }
+      .passcode {
+        display: inline-block;
+        padding: 8px 12px;
+        background: #f1f5f9;
+        border-radius: 6px;
+        font-weight: 600;
+        letter-spacing: 1px;
+        color: #0f1724;
+      }
+      .cta-wrap {
+        text-align: center;
+        margin: 20px 0 28px 0;
+      }
+      .btn {
+        display: inline-block;
+        background-color: #2563eb;
+        color: #ffffff !important;
+        text-decoration: none;
+        padding: 12px 20px;
+        border-radius: 8px;
+        font-weight: 600;
+        box-shadow: 0 6px 18px rgba(37, 99, 235, 0.16);
+      }
+      .footer {
+        font-size: 13px;
+        color: #94a3b8;
+        padding: 18px 36px 36px 36px;
+      }
+      @media only screen and (max-width: 480px) {
+        .email-inner {
+          padding: 18px 16px;
+        }
+        h1 {
+          font-size: 20px;
+        }
+        .btn {
+          width: 100%;
+          box-sizing: border-box;
+          padding: 14px 16px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="email-wrapper">
+      <div class="email-container">
+        <div class="email-inner">
+          <h1>Registration Confirmation</h1>
+          <p>Hi {{ user.full_name }},</p>
+          <p>Thank you for registering at <strong>Quiz Match Game</strong>!</p>
+
+          <p>Passcode: <span class="passcode">{{ user.passcode }}</span></p>
+
+          <p>
+            Please verify your email address to complete the registration
+            process.
+          </p>
+
+          <div class="cta-wrap">
+            <a class="btn" href="{{ verification_link }}">Verify Email</a>
+          </div>
+
+          <p>
+            We are excited to have you on board and hope you enjoy playing our
+            quiz game. If you have any questions or need assistance, feel free
+            to reach out to our support team.
+          </p>
+
+          <p>Best regards,<br />Quiz Match Game Team</p>
+        </div>
+        <div class="footer">
+          <p>
+            You received this email because you created an account at Quiz Match
+            Game. If you didn't sign up, you can safely ignore this message.
+          </p>
+        </div>
+      </div>
+    </div>
+  </body>
+</html>
