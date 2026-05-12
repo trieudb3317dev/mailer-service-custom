@@ -26,7 +26,7 @@ def send_welcome_email(mail_request: MailRequest):
             raise HTTPException(status_code=400, detail="Invalid mail request")
 
         # send email using mail service
-        res = mail_service.send_email(
+        res = mail_service.send_template(
             to=mail_request.to,
             subject=mail_request.subject,
             template_name=mail_request.template_name,
@@ -61,7 +61,7 @@ async def send_registration_email(mail_request: MailRequest):
             raise HTTPException(status_code=400, detail="Invalid mail request")
 
         # send email using mail service
-        res = mail_service.send_email(
+        res = mail_service.send_template(
             to=mail_request.to,
             subject=mail_request.subject,
             template_name=mail_request.template_name,
@@ -91,7 +91,7 @@ async def send_password_reset_email(mail_request: MailRequest):
         if not mail_request.to or not mail_request.subject:
             raise HTTPException(status_code=400, detail="Invalid mail request")
 
-        res = mail_service.send_email(
+        res = mail_service.send_template(
             to=mail_request.to,
             subject=mail_request.subject,
             template_name=mail_request.template_name,
@@ -121,7 +121,7 @@ async def send_notification_email(mail_request: MailRequest):
         if not mail_request.to or not mail_request.subject:
             raise HTTPException(status_code=400, detail="Invalid mail request")
 
-        res = mail_service.send_email(
+        res = mail_service.send_template(
             to=mail_request.to,
             subject=mail_request.subject,
             template_name=mail_request.template_name,
@@ -149,7 +149,7 @@ def send_approval_email(mail_request: MailRequest):
         if not mail_request.to or not mail_request.subject:
             raise HTTPException(status_code=400, detail="Invalid mail request")
 
-        res = mail_service.send_email(
+        res = mail_service.send_template(
             to=mail_request.to,
             subject=mail_request.subject,
             template_name=mail_request.template_name,
