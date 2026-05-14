@@ -16,11 +16,50 @@ if PROJECT_ROOT not in sys.path:
 
 mail_service = MailService()
 
+
 class MailRequest(BaseModel):
     template_name: str
     to: str
     subject: str
     context: dict
+    html: str
+
+# send email with not user html template, just plain text (for testing)
+@router.post("/mail/send-plain-email")
+def send_plain_email(mail_request: MailRequest):
+    try:
+        if (
+            not mail_request.to
+            or not mail_request.subject
+            or not mail_request.html
+        ):
+            raise HTTPException(status_code=400, detail="Invalid mail request")
+
+        res = mail_service.send_email(
+            to=[mail_request.to],
+            subject=mail_request.subject,
+            plain=json.dumps(
+                mail_request.context
+            ),  # send context as plain text for testing
+            html=mail_request.html,
+        )
+        if not res.get("ok"):
+            raise HTTPException(
+                status_code=500,
+                detail={
+                    "message": "Failed to send email",
+                    "result": res,
+                },
+            )
+
+        return {
+            "message": "Plain email sent successfully",
+            "result": res,
+        }
+    except Exception as e:
+        if isinstance(e, HTTPException):
+            raise e
+        raise HTTPException(status_code=500, detail=str(e))
 
 
 @router.post("/mail/welcome-email")
@@ -43,10 +82,13 @@ def send_welcome_email(mail_request: MailRequest):
         # MailService returns a dict like {"ok": True, "used": "smtp", ...}
         if not res.get("ok"):
             # include provider error details for easier debugging
-            raise HTTPException(status_code=500, detail={
-                "message": "Failed to send email",
-                "result": res,
-            })
+            raise HTTPException(
+                status_code=500,
+                detail={
+                    "message": "Failed to send email",
+                    "result": res,
+                },
+            )
 
         return {
             "message": "Welcome email sent successfully",
@@ -76,10 +118,13 @@ def send_registration_email(mail_request: MailRequest):
             context=mail_request.context,
         )
         if not res.get("ok"):
-            raise HTTPException(status_code=500, detail = {
-                "message": "Failed to send email",
-                "result": res,
-            })
+            raise HTTPException(
+                status_code=500,
+                detail={
+                    "message": "Failed to send email",
+                    "result": res,
+                },
+            )
 
         return {
             "message": "Registration email sent successfully",
@@ -108,10 +153,13 @@ def send_password_reset_email(mail_request: MailRequest):
             context=mail_request.context,
         )
         if not res.get("ok"):
-            raise HTTPException(status_code=500, detail={
-                "message": "Failed to send email",
-                "result": res,
-            })
+            raise HTTPException(
+                status_code=500,
+                detail={
+                    "message": "Failed to send email",
+                    "result": res,
+                },
+            )
 
         return {
             "message": "Password reset email sent successfully",
@@ -128,7 +176,7 @@ def send_password_reset_email(mail_request: MailRequest):
 # def send_notification_email(mail_request: MailRequest):
 #     # Implementation for sending notification email
 #     try:
-#         mail_request.template_name = "notification" 
+#         mail_request.template_name = "notification"
 
 #         if not mail_request.to or not mail_request.subject:
 #             raise HTTPException(status_code=400, detail="Invalid mail request")
@@ -170,10 +218,13 @@ def send_approval_email(mail_request: MailRequest):
             context=mail_request.context,
         )
         if not res.get("ok"):
-            raise HTTPException(status_code=500, detail={
-                "message": "Failed to send email",
-                "result": res,
-            })
+            raise HTTPException(
+                status_code=500,
+                detail={
+                    "message": "Failed to send email",
+                    "result": res,
+                },
+            )
 
         return {
             "message": "Approval email sent successfully",
