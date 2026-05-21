@@ -22,7 +22,7 @@ class MailRequest(BaseModel):
     to: str
     subject: str
     context: dict
-    html: str
+    html: str = None
 
 # send email with not user html template, just plain text (for testing)
 @router.post("/mail/send-plain-email")
