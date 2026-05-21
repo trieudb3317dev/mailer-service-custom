@@ -92,7 +92,7 @@
         <div class="email-inner">
           <h1>Registration Confirmation</h1>
           <p>Hi {{ user.full_name }},</p>
-          <p>Thank you for registering at <strong>Quiz Match Game</strong>!</p>
+          <p>Thank you for registering at <strong>{{ app_name }}</strong>!</p>
 
           <p>Passcode: <span class="passcode">{{ user.passcode }}</span></p>
 
@@ -111,12 +111,11 @@
             to reach out to our support team.
           </p>
 
-          <p>Best regards,<br />Quiz Match Game Team</p>
+          <p>Best regards,<br />{{ app_name }} Team</p>
         </div>
         <div class="footer">
           <p>
-            You received this email because you created an account at Quiz Match
-            Game. If you didn't sign up, you can safely ignore this message.
+            You received this email because you created an account at {{ app_name }}. If you didn't sign up, you can safely ignore this message.
           </p>
         </div>
       </div>
